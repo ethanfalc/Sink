@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<title>Terms of Service — Sink.</title>
+<meta name="description" content="Terms of service for Sink. — an apnea and freedive training app by Falcon Labs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --abyss:      #050E1A;
+    --deep:       #0A1828;
+    --surface:    #0E1F33;
+    --slate:      #1A3450;
+    --glow:       #5FE3C8;
+    --glow-soft:  #B5FFE8;
+    --bone:       #E8EEF2;
+    --muted:      #7A8FA3;
+    --warn:       #FFB546;
+    --danger:     #FF6B6B;
+    --serif:      "Fraunces", Georgia, serif;
+    --sans:       "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono:       "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--abyss);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1100px 600px at 50% -200px, rgba(95, 227, 200, 0.10), transparent 60%),
+      radial-gradient(1400px 800px at 100% 100%, rgba(27, 88, 135, 0.18), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(5, 14, 26, 0.78);
+    border-bottom: 1px solid rgba(26, 52, 80, 0.5);
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--bone);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .wordmark .dot { color: var(--glow); }
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--slate);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--glow);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: var(--bone);
+  }
+  h1 .dot { color: var(--glow); }
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  .hero-meta span strong {
+    color: var(--bone);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .lede {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--bone);
+    opacity: 0.92;
+    margin: 0 0 14px;
+  }
+
+  .callout {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(95, 227, 200, 0.06);
+    border: 1px solid rgba(95, 227, 200, 0.22);
+    font-size: 14px;
+    color: var(--bone);
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--glow); }
+
+  /* Critical-safety callout — warmer accent for the safety section */
+  .safety-callout {
+    margin: 16px 0 24px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(255, 181, 70, 0.07);
+    border: 1px solid rgba(255, 181, 70, 0.35);
+    border-left-width: 3px;
+  }
+  .safety-callout .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 8px;
+  }
+  .safety-callout p { margin: 0; line-height: 1.65; }
+
+  .toc {
+    margin: 0 0 56px;
+    padding: 22px 24px;
+    background: var(--deep);
+    border-radius: 14px;
+    border: 1px solid var(--slate);
+  }
+  .toc-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: toc;
+    column-count: 2;
+    column-gap: 28px;
+  }
+  @media (max-width: 600px) {
+    .toc ol { column-count: 1; }
+  }
+  .toc li {
+    counter-increment: toc;
+    padding: 4px 0;
+    font-size: 14px;
+    break-inside: avoid;
+  }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero) " ";
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--glow);
+    margin-right: 10px;
+  }
+  .toc a {
+    color: var(--bone);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .toc a:hover { color: var(--glow); }
+
+  section {
+    margin: 0 0 48px;
+    scroll-margin-top: 80px;
+  }
+  /* The safety section gets extra visual weight */
+  section#s4 {
+    padding: 32px 28px;
+    background: rgba(255, 181, 70, 0.04);
+    border: 1px solid rgba(255, 181, 70, 0.20);
+    border-radius: 18px;
+    margin-bottom: 56px;
+  }
+  section#s4 h2 { padding-top: 0; }
+  section#s4 h2 .num { color: var(--warn); }
+  section#s4 h3 { color: var(--warn); }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--bone);
+    margin: 0 0 6px;
+    padding-top: 16px;
+    position: relative;
+  }
+  h2 .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--glow);
+    display: block;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bone);
+    margin: 28px 0 10px;
+    letter-spacing: -0.005em;
+  }
+  p {
+    margin: 0 0 16px;
+    color: var(--bone);
+    opacity: 0.92;
+  }
+  p.intro {
+    font-size: 17px;
+    opacity: 1;
+    margin-bottom: 22px;
+  }
+  ul, ol.body {
+    margin: 0 0 18px;
+    padding-left: 22px;
+  }
+  ul li, ol.body li {
+    margin-bottom: 10px;
+    color: var(--bone);
+    opacity: 0.92;
+  }
+  ul li::marker { color: var(--glow); }
+  section#s4 ul li::marker { color: var(--warn); }
+
+  a {
+    color: var(--glow);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(95, 227, 200, 0.3);
+    transition: border-color 0.15s ease;
+  }
+  a:hover { border-bottom-color: var(--glow); }
+
+  strong { color: var(--bone); font-weight: 600; }
+  em { color: var(--bone); opacity: 0.95; font-style: italic; }
+
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    background: rgba(26, 52, 80, 0.5);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--glow-soft);
+    border: 1px solid var(--slate);
+  }
+
+  .price-table {
+    margin: 16px 0 22px;
+    border: 1px solid var(--slate);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--deep);
+  }
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--slate);
+    align-items: center;
+    gap: 12px;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .plan {
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--bone);
+  }
+  .price-row .terms {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .price-row .price {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--glow);
+    text-align: right;
+  }
+
+  .contact {
+    margin-top: 40px;
+    padding: 24px 26px;
+    background: var(--deep);
+    border-radius: 14px;
+    border: 1px solid var(--slate);
+  }
+  .contact .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .contact .email {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--glow);
+    margin-bottom: 4px;
+    display: block;
+    border-bottom: none;
+  }
+  .contact .org {
+    color: var(--bone);
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 2px;
+  }
+  .contact .addr {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+    border-top: 1px solid var(--slate);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .legal-links a {
+    color: var(--muted);
+    margin-left: 20px;
+    border-bottom: none;
+  }
+  footer .legal-links a:hover { color: var(--glow); }
+
+  .back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: var(--deep);
+    border: 1px solid var(--slate);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--glow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .back-to-top:hover { transform: translateY(-2px); }
+  .back-to-top svg { width: 16px; height: 16px; }
+
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .header, .toc, .back-to-top, footer { display: none; }
+    h1, h2, h3 { color: black; }
+    a { color: #1B5887; }
+    section#s4 { background: #fff8e8; border-color: #ffb546; }
+    main { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#top" class="wordmark">Sink<span class="dot">.</span></a>
+    <div class="header-meta">Terms of Service</div>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Terms of Service<span class="dot">.</span></h1>
+    <p class="lede">These Terms govern your use of Sink, our breath-hold and freedive training app for iOS and watchOS.</p>
+    <div class="hero-meta">
+      <span>Effective <strong>May 27, 2026</strong></span>
+      <span>Last updated <strong>May 27, 2026</strong></span>
+    </div>
+    <div class="callout">
+      <strong>Read Section 4 — Safety.</strong> Breath-hold training carries real and serious risks, including loss of consciousness and death by drowning. The Terms below describe what Sink is, what it is not, and the responsibility you take on by using it. <strong>By downloading or using Sink, you agree to these Terms.</strong>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#s1">Eligibility</a></li>
+      <li><a href="#s2">What Sink is, and what it is not</a></li>
+      <li><a href="#s3">License to use Sink</a></li>
+      <li><a href="#s4">Safety, risk &amp; medical disclaimer</a></li>
+      <li><a href="#s5">Subscriptions and payments</a></li>
+      <li><a href="#s6">Intellectual property</a></li>
+      <li><a href="#s7">Disclaimer of warranties</a></li>
+      <li><a href="#s8">Limitation of liability</a></li>
+      <li><a href="#s9">Indemnification</a></li>
+      <li><a href="#s10">Termination</a></li>
+      <li><a href="#s11">Governing law &amp; dispute resolution</a></li>
+      <li><a href="#s12">Changes to these Terms</a></li>
+      <li><a href="#s13">Apple-specific terms</a></li>
+      <li><a href="#s14">Severability &amp; entire agreement</a></li>
+      <li><a href="#s15">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Eligibility</h2>
+    <p>You may use Sink only if:</p>
+    <ul>
+      <li>You are at least <strong>13 years old</strong> (and at least <strong>16</strong> if you are in the European Economic Area).</li>
+      <li>You are of sound mind and physical health and have no medical condition that makes breath-hold training unsafe (see Section 4 for examples).</li>
+      <li>You have the legal capacity to enter into these Terms in your jurisdiction.</li>
+    </ul>
+    <p>If you are between 13 and 18, you confirm that a parent or legal guardian has reviewed these Terms with you and consents to your use of Sink.</p>
+    <p>If you do not meet these requirements, you must not use Sink.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>What Sink is, and what Sink is not</h2>
+
+    <h3>2.1 What it is</h3>
+    <p>Sink is an iPhone and Apple Watch app that delivers personalized <strong>dry-land</strong> breath-hold and freedive training programs. It generates session plans based on physiology research and your inputs (current breath-hold, training history, goals), tracks your progress, and provides educational content about apnea training.</p>
+
+    <h3>2.2 What it is NOT</h3>
+    <p>Sink is <strong>not</strong>:</p>
+    <ul>
+      <li>A medical device.</li>
+      <li>A diagnostic tool.</li>
+      <li>A substitute for in-person instruction by a qualified freediving instructor.</li>
+      <li>A substitute for a certified buddy during in-water training.</li>
+      <li>A safety device — Sink does not detect blackout, low-oxygen states, or any medical emergency. It cannot rescue you.</li>
+      <li>A guarantee of any specific outcome, breath-hold improvement, or safety result.</li>
+    </ul>
+    <p>Information presented in Sink is <strong>for general educational and training purposes only</strong>. It is not medical advice and must not be relied on as such.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>License to use Sink</h2>
+    <p>Falcon Labs grants you a limited, personal, non-exclusive, non-transferable, revocable license to install and use Sink on devices you own or control, solely for your personal, non-commercial use, in accordance with these Terms and the App Store Terms of Service.</p>
+    <p>You agree NOT to:</p>
+    <ul>
+      <li>Reverse engineer, decompile, or disassemble Sink.</li>
+      <li>Modify, adapt, or create derivative works of Sink.</li>
+      <li>Resell, sublicense, lease, rent, or commercially distribute Sink or any part of it.</li>
+      <li>Use Sink to develop a competing product.</li>
+      <li>Use automated means (bots, scrapers) to interact with Sink.</li>
+      <li>Use Sink in any way that violates applicable law.</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Safety, risk &amp; medical disclaimer</h2>
+    <div class="safety-callout">
+      <div class="label">Important — read this section</div>
+      <p>This section is the most important part of these Terms. By using Sink, you assume specific risks. Read what they are and decide whether you accept them.</p>
+    </div>
+
+    <h3>4.1 Breath-hold training is inherently dangerous</h3>
+    <p>Breath-hold ("apnea") training carries a real risk of:</p>
+    <ul>
+      <li><strong>Hypoxic blackout</strong> (loss of consciousness from low blood oxygen)</li>
+      <li><strong>Loss of motor control (LMC) / samba</strong> (brief involuntary spasming on resurfacing)</li>
+      <li><strong>Drowning</strong>, especially if you black out in water</li>
+      <li><strong>Shallow-water blackout</strong>, which can occur without warning during or after a dive</li>
+      <li><strong>Pulmonary barotrauma ("squeeze")</strong> at depth</li>
+      <li><strong>Sinus, ear, or lung injuries</strong></li>
+      <li><strong>Hypertensive events</strong> in individuals with cardiovascular conditions</li>
+    </ul>
+    <p>These risks exist even for experienced freedivers. <strong>You acknowledge and accept these risks as a condition of using Sink.</strong></p>
+
+    <h3>4.2 NEVER train alone in or near water</h3>
+    <p>You agree to <strong>never</strong> perform any breath-hold session in or near water without a trained, alert, in-arm-reach buddy who:</p>
+    <ul>
+      <li>Is fully aware that you are doing a breath-hold</li>
+      <li>Is watching you continuously throughout the hold and for at least 30 seconds after surfacing</li>
+      <li>Knows the rescue procedures for blackout and LMC</li>
+      <li>Is not impaired</li>
+    </ul>
+    <p>This applies to pool sessions, ocean sessions, bathtubs, and any other water environment.</p>
+
+    <h3>4.3 Dry-land sessions only — and even those carry risk</h3>
+    <p>Sink's primary sessions (CO₂ tables, O₂ tables, max-static, sub-max, lung stretch, equalization drills, apnea walks, FRC dives) are designed for <strong>dry-land practice only</strong>.</p>
+    <p>Even dry-land practice carries risk:</p>
+    <ul>
+      <li>Sit or lie down in a safe location with a soft surface around you</li>
+      <li>Never train near hard objects, in a vehicle, on stairs, near a swimming pool, in a bathtub, or anywhere a fall could cause injury</li>
+      <li>If you feel light-headed, stop immediately and breathe normally</li>
+    </ul>
+
+    <h3>4.4 Medical conditions that contraindicate breath-hold training</h3>
+    <p><strong>Do not use Sink if any of the following apply to you, except with explicit clearance from a physician familiar with breath-hold training:</strong></p>
+    <ul>
+      <li>Heart disease, arrhythmia, high blood pressure, or any cardiovascular condition</li>
+      <li>Lung disease (including asthma, COPD), pneumothorax history, recent chest trauma</li>
+      <li>Epilepsy, seizure disorder, or history of unexplained loss of consciousness</li>
+      <li>Currently pregnant</li>
+      <li>Diabetes or blood sugar regulation issues</li>
+      <li>Recent ear, sinus, or dental surgery</li>
+      <li>Active infection of the ears, sinuses, or respiratory tract</li>
+      <li>Currently taking medications that affect blood pressure, heart rate, or central nervous system function</li>
+      <li>Under the influence of alcohol, recreational drugs, or any substance that affects judgment or physiology</li>
+    </ul>
+    <p><strong>If you are unsure whether breath-hold training is safe for you, consult a qualified physician before using Sink.</strong></p>
+
+    <h3>4.5 Get qualified in-person instruction</h3>
+    <p>Sink supplements — but does not replace — formal freediving education. Before progressing to in-water training, depth, dynamic apnea, or any of Sink's advanced courses, <strong>enroll in a certified freediving course</strong> from a recognized organization (AIDA, PADI Freediver, Molchanovs, SSI Freediving, RAID Freediving, or equivalent).</p>
+
+    <h3>4.6 Use of training data and personal best (PB)</h3>
+    <p>Sink shows projected breath-hold improvements based on physiology research. <strong>These are projections, not promises.</strong> Individual results vary widely. Do not push yourself to hit a projected number — train within your safe limits, and never sacrifice safety for a target.</p>
+
+    <h3>4.7 You assume the risk</h3>
+    <p>You acknowledge that:</p>
+    <ul>
+      <li>Breath-hold training carries risk of serious injury or death.</li>
+      <li>You are using Sink voluntarily, with full understanding of those risks.</li>
+      <li>You are responsible for your own safety, judgment, and training decisions.</li>
+      <li>Sink is a guidance tool, not a safety system.</li>
+    </ul>
+    <p><strong>By using Sink, you assume all risk arising from breath-hold training, apnea practice, or any related activity, whether on land or in water.</strong></p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>Subscriptions and payments</h2>
+
+    <h3>5.1 Free tier</h3>
+    <p>Sink includes a free tier that provides daily adaptive sessions, safety education, live heart-rate display, and personal-best tracking. You do not need to subscribe to use the free tier.</p>
+
+    <h3>5.2 Sink Pro</h3>
+    <p>Sink Pro unlocks all session types (max-static, sub-max, O₂ tables, FRC negatives), advanced courses, the trip-prep planner, and early access to future features.</p>
+    <p>At time of writing, Sink Pro pricing is:</p>
+    <div class="price-table">
+      <div class="price-row">
+        <div class="plan">Monthly</div>
+        <div class="terms">After 14-day free trial</div>
+        <div class="price">$4.99 / month</div>
+      </div>
+      <div class="price-row">
+        <div class="plan">Yearly</div>
+        <div class="terms">After 14-day free trial · save ~30%</div>
+        <div class="price">$39.99 / year</div>
+      </div>
+      <div class="price-row">
+        <div class="plan">Lifetime</div>
+        <div class="terms">One-time, no trial</div>
+        <div class="price">$99.00</div>
+      </div>
+    </div>
+    <p>Pricing may change. The current price is displayed in the app on the paywall screen before you confirm a purchase. Prices may be different in your local currency.</p>
+
+    <h3>5.3 Free trial</h3>
+    <p>The 14-day free trial begins at purchase. If you do not cancel before the trial ends, you will be automatically charged for the subscription period you selected.</p>
+
+    <h3>5.4 Auto-renewal</h3>
+    <p>Monthly and yearly subscriptions <strong>renew automatically</strong> at the end of each billing period unless cancelled at least 24 hours before the renewal date. Your Apple ID will be charged for the renewal.</p>
+
+    <h3>5.5 Cancellation</h3>
+    <p>You can cancel your subscription at any time via <strong>Settings → [Your Name] → Subscriptions</strong> on your iPhone, or via your App Store account on the web. Cancellation takes effect at the end of the current billing period — you keep Pro access until then.</p>
+    <p>Falcon Labs does not control subscription billing. We cannot process refunds. All refund requests must be made to <strong>Apple directly</strong> at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
+
+    <h3>5.6 Lifetime purchase</h3>
+    <p>The Lifetime tier is a one-time non-consumable in-app purchase. "Lifetime" means the lifetime of the app — for so long as Sink and Falcon Labs continue to operate. We will use commercially reasonable efforts to honor lifetime purchases for the long-term lifespan of the product.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>Intellectual property</h2>
+    <p>Sink, including all source code, design, content, branding, the "Sink" name and logo, sessions, copy, illustrations, and audio cues, is the property of Falcon Labs and is protected by copyright, trademark, and other intellectual property laws.</p>
+    <p>You receive a license to use the app — you do not receive any ownership rights. You may not copy, reproduce, distribute, or create derivative works from any part of Sink without our written permission.</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Disclaimer of warranties</h2>
+    <p><strong>Sink is provided "AS IS" and "AS AVAILABLE", without warranties of any kind, express or implied, including but not limited to:</strong></p>
+    <ul>
+      <li>Warranties of merchantability</li>
+      <li>Fitness for a particular purpose</li>
+      <li>Non-infringement</li>
+      <li>Accuracy of any training plan, projection, or recommendation</li>
+      <li>Continuous, uninterrupted, error-free, or secure operation</li>
+      <li>Compatibility with your device or operating system version</li>
+    </ul>
+    <p>We do not warrant that Sink will improve your breath-hold, prevent injury, detect a medical emergency, or produce any specific outcome.</p>
+    <p>Some jurisdictions do not allow the exclusion of implied warranties. In those jurisdictions, the above exclusions may not apply to you, and you may have additional rights.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Limitation of liability</h2>
+    <p><strong>To the maximum extent permitted by applicable law:</strong></p>
+    <ul>
+      <li>Falcon Labs, its founders, employees, contractors, and affiliates will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages arising out of or in connection with your use of Sink.</li>
+      <li>This includes, without limitation, damages for personal injury, death, loss of consciousness, drowning, hypoxic blackout, loss of motor control, equalization injury, lung injury, ear injury, sinus injury, dental injury, property damage, lost profits, lost data, or business interruption.</li>
+      <li>This applies whether the claim is based in contract, tort (including negligence), strict liability, or any other legal theory, and whether or not Falcon Labs was advised of the possibility of such damages.</li>
+    </ul>
+    <p>In any case where Falcon Labs is found liable to you despite the above, our total aggregate liability arising out of or in connection with Sink will not exceed the greater of:</p>
+    <ul>
+      <li>The amount you paid Falcon Labs for the app or subscription in the 12 months preceding the event giving rise to liability, or</li>
+      <li><strong>One hundred U.S. dollars ($100)</strong>.</li>
+    </ul>
+    <p>Some jurisdictions do not allow the limitation of liability for personal injury or for certain damages. In those jurisdictions, our liability is limited to the maximum extent permitted by applicable law, and the above limits may not apply to you.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Indemnification</h2>
+    <p>You agree to indemnify, defend, and hold harmless Falcon Labs, its founders, employees, contractors, and affiliates from any claim, demand, loss, or damage (including reasonable attorneys' fees) arising out of or related to:</p>
+    <ul>
+      <li>Your use of Sink</li>
+      <li>Your violation of these Terms</li>
+      <li>Your violation of any law or third-party right</li>
+      <li>Any breath-hold-related injury or death that you, or any person under your supervision, experiences</li>
+    </ul>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Termination</h2>
+    <p>We may suspend or terminate your access to Sink at any time, with or without notice, if we reasonably believe you have violated these Terms or applicable law. You may stop using Sink at any time by deleting the app and, if you wish, deleting your account via <strong>Profile → Delete my account</strong>.</p>
+    <p>Sections that by their nature should survive termination (including Sections 4, 7, 8, 9, 11, 12, and 13) will survive.</p>
+  </section>
+
+  <section id="s11">
+    <h2><span class="num">11</span>Governing law &amp; dispute resolution</h2>
+    <p>These Terms are governed by the laws of the State of <code>[STATE — to be confirmed]</code>, United States, without regard to its conflict-of-laws principles.</p>
+    <p>Any dispute arising out of or related to these Terms or your use of Sink will be resolved in the state or federal courts located in <code>[COUNTY, STATE — to be confirmed]</code>, and you consent to the exclusive jurisdiction of those courts.</p>
+    <p>If you are a consumer in the European Union, this clause does not affect your right to bring proceedings in your country of residence under mandatory consumer protection law.</p>
+  </section>
+
+  <section id="s12">
+    <h2><span class="num">12</span>Changes to these Terms</h2>
+    <p>We may update these Terms from time to time. If we make a material change, we will update the "Last updated" date at the top of this document and, where appropriate, notify you in the app. Continued use of Sink after a change indicates your acceptance of the updated Terms.</p>
+  </section>
+
+  <section id="s13">
+    <h2><span class="num">13</span>Apple-specific terms (App Store acknowledgments)</h2>
+    <p>These Terms are between you and Falcon Labs. <strong>Apple Inc. is not a party to these Terms.</strong> However, Apple is a third-party beneficiary of these Terms and may enforce them against you.</p>
+    <p>The following acknowledgements are required by Apple:</p>
+    <ul>
+      <li>Apple has no obligation whatsoever to provide any maintenance or support for Sink.</li>
+      <li>Apple is not responsible for product warranties, express or implied, related to Sink.</li>
+      <li>Apple is not responsible for addressing any claim by you or any third party relating to Sink, including product liability claims, claims that Sink fails to conform to any applicable legal or regulatory requirement, claims arising under consumer protection or similar legislation, or intellectual property claims.</li>
+      <li>In the event of any third-party claim that Sink or your use of Sink infringes that third party's intellectual property rights, Falcon Labs (not Apple) will be solely responsible for the investigation, defense, settlement, and discharge of that claim.</li>
+    </ul>
+  </section>
+
+  <section id="s14">
+    <h2><span class="num">14</span>Severability &amp; entire agreement</h2>
+    <p>If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions will continue in full force and effect. These Terms, together with the Privacy Policy, constitute the entire agreement between you and Falcon Labs regarding Sink and supersede any prior agreements.</p>
+  </section>
+
+  <section id="s15">
+    <h2><span class="num">15</span>Contact</h2>
+    <p>For any questions about these Terms, contact us at:</p>
+    <div class="contact">
+      <div class="label">Email</div>
+      <a href="mailto:support@sinkapp.com" class="email">support@sinkapp.com</a>
+      <div class="org">Falcon Labs</div>
+      <div class="addr">[Mailing address to be added before publication]</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 Falcon Labs. All rights reserved.</div>
+  <div class="legal-links">
+    <a href="privacy.html">Privacy</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('backToTop');
+  const toggle = () => {
+    if (window.scrollY > 600) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>

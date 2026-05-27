@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<title>Privacy Policy — Sink.</title>
+<meta name="description" content="How Sink. — an apnea and freedive training app by Falcon Labs — collects, uses, and protects your information." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --abyss:      #050E1A;
+    --deep:       #0A1828;
+    --surface:    #0E1F33;
+    --slate:      #1A3450;
+    --glow:       #5FE3C8;
+    --glow-soft:  #B5FFE8;
+    --bone:       #E8EEF2;
+    --muted:      #7A8FA3;
+    --warn:       #FFB546;
+    --serif:      "Fraunces", Georgia, serif;
+    --sans:       "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono:       "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--abyss);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Ambient gradient — subtle glow from the top */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1100px 600px at 50% -200px, rgba(95, 227, 200, 0.10), transparent 60%),
+      radial-gradient(1400px 800px at 100% 100%, rgba(27, 88, 135, 0.18), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(5, 14, 26, 0.78);
+    border-bottom: 1px solid rgba(26, 52, 80, 0.5);
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--bone);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .wordmark .dot { color: var(--glow); }
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Main container */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--slate);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--glow);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: var(--bone);
+  }
+  h1 .dot { color: var(--glow); }
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  .hero-meta span strong {
+    color: var(--bone);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .lede {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--bone);
+    opacity: 0.92;
+    margin: 0 0 14px;
+  }
+  .callout {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(95, 227, 200, 0.06);
+    border: 1px solid rgba(95, 227, 200, 0.22);
+    font-size: 14px;
+    color: var(--bone);
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--glow); }
+
+  /* Table of contents */
+  .toc {
+    margin: 0 0 56px;
+    padding: 22px 24px;
+    background: var(--deep);
+    border-radius: 14px;
+    border: 1px solid var(--slate);
+  }
+  .toc-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: toc;
+    column-count: 2;
+    column-gap: 28px;
+  }
+  @media (max-width: 600px) {
+    .toc ol { column-count: 1; }
+  }
+  .toc li {
+    counter-increment: toc;
+    padding: 4px 0;
+    font-size: 14px;
+    break-inside: avoid;
+  }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero) " ";
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--glow);
+    margin-right: 10px;
+  }
+  .toc a {
+    color: var(--bone);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .toc a:hover { color: var(--glow); }
+
+  /* Sections */
+  section {
+    margin: 0 0 48px;
+    scroll-margin-top: 80px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--bone);
+    margin: 0 0 6px;
+    padding-top: 16px;
+    position: relative;
+  }
+  h2 .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--glow);
+    display: block;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bone);
+    margin: 28px 0 10px;
+    letter-spacing: -0.005em;
+  }
+  p {
+    margin: 0 0 16px;
+    color: var(--bone);
+    opacity: 0.92;
+  }
+  p.intro {
+    font-size: 17px;
+    opacity: 1;
+    margin-bottom: 22px;
+  }
+  ul, ol.body {
+    margin: 0 0 18px;
+    padding-left: 22px;
+  }
+  ul li, ol.body li {
+    margin-bottom: 10px;
+    color: var(--bone);
+    opacity: 0.92;
+  }
+  ul li::marker { color: var(--glow); }
+
+  a {
+    color: var(--glow);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(95, 227, 200, 0.3);
+    transition: border-color 0.15s ease;
+  }
+  a:hover { border-bottom-color: var(--glow); }
+
+  strong { color: var(--bone); font-weight: 600; }
+  em { color: var(--bone); opacity: 0.95; font-style: italic; }
+
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    background: rgba(26, 52, 80, 0.5);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--glow-soft);
+    border: 1px solid var(--slate);
+  }
+
+  /* Contact card */
+  .contact {
+    margin-top: 40px;
+    padding: 24px 26px;
+    background: var(--deep);
+    border-radius: 14px;
+    border: 1px solid var(--slate);
+  }
+  .contact .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .contact .email {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--glow);
+    margin-bottom: 4px;
+    display: block;
+    border-bottom: none;
+  }
+  .contact .org {
+    color: var(--bone);
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 2px;
+  }
+  .contact .addr {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+    border-top: 1px solid var(--slate);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .legal-links a {
+    color: var(--muted);
+    margin-left: 20px;
+    border-bottom: none;
+  }
+  footer .legal-links a:hover { color: var(--glow); }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: var(--deep);
+    border: 1px solid var(--slate);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--glow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .back-to-top:hover { transform: translateY(-2px); }
+  .back-to-top svg { width: 16px; height: 16px; }
+
+  /* Print */
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .header, .toc, .back-to-top, footer { display: none; }
+    h1, h2, h3 { color: black; }
+    a { color: #1B5887; }
+    main { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#top" class="wordmark">Sink<span class="dot">.</span></a>
+    <div class="header-meta">Privacy Policy</div>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy<span class="dot">.</span></h1>
+    <p class="lede">How Sink — an apnea and freedive training app by Falcon Labs — collects, uses, and protects your information.</p>
+    <div class="hero-meta">
+      <span>Effective <strong>May 27, 2026</strong></span>
+      <span>Last updated <strong>May 27, 2026</strong></span>
+    </div>
+    <div class="callout">
+      <strong>Short version.</strong> We have designed Sink to collect as little personal data as possible. The vast majority of your data lives only on your own devices and in your own iCloud account. We do not sell your data. We do not use it for advertising. We do not include any third-party analytics or tracking SDKs.
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#s1">Information we collect</a></li>
+      <li><a href="#s2">How we use information</a></li>
+      <li><a href="#s3">Where your data is stored</a></li>
+      <li><a href="#s4">Who we share information with</a></li>
+      <li><a href="#s5">Your rights</a></li>
+      <li><a href="#s6">Children's privacy</a></li>
+      <li><a href="#s7">Security</a></li>
+      <li><a href="#s8">International transfers</a></li>
+      <li><a href="#s9">Changes to this policy</a></li>
+      <li><a href="#s10">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Information we collect</h2>
+
+    <h3>1.1 Information you provide directly</h3>
+    <p>When you onboard, Sink asks for the following information so it can build a personalized training program:</p>
+    <ul>
+      <li><strong>Your first name</strong> — used to address you in the app interface.</li>
+      <li><strong>Your training discipline</strong> (freediving, spearfishing, or both).</li>
+      <li><strong>Your training focus</strong> (just starting, building a habit, upcoming dive trip, or maintenance).</li>
+      <li><strong>Your weekly session availability</strong> (typically 3–5 sessions per week).</li>
+      <li><strong>Your pool access</strong> (none, lap pool, deep tank).</li>
+      <li><strong>Your deepest recorded dive</strong> (optional, in meters or feet).</li>
+      <li><strong>Your current breath-hold personal best</strong> (entered manually or measured via the in-app assessment).</li>
+    </ul>
+    <p>This information is stored only on your device (via Apple's SwiftData framework) and synced privately to your own iCloud account (see Section 3).</p>
+
+    <h3>1.2 Information collected via Sign in with Apple</h3>
+    <p>If you choose to sign in with Apple, Apple provides us with:</p>
+    <ul>
+      <li>A stable, app-specific <strong>Apple User ID</strong> that lets us recognize you across devices.</li>
+      <li>Your <strong>first and last name</strong> (only the first time you sign in, and only if you choose to share it).</li>
+      <li>An <strong>email address</strong> (only if you choose to share it; this may be a private-relay address that hides your real email).</li>
+    </ul>
+    <p>We use this information solely to identify your account and let your training data sync across your own devices. We do not use it for any other purpose.</p>
+    <p>You can revoke Sign in with Apple at any time via <strong>Settings → Apple ID → Sign-In &amp; Security → Sign in with Apple</strong>.</p>
+
+    <h3>1.3 Health data (via Apple HealthKit)</h3>
+    <p>If you grant permission, Sink reads the following data from Apple Health:</p>
+    <ul>
+      <li><strong>Heart rate</strong> (live during sessions, plus historical samples)</li>
+      <li><strong>Heart rate variability (HRV)</strong></li>
+      <li><strong>Resting heart rate (RHR)</strong></li>
+      <li><strong>Sleep duration and stages</strong></li>
+    </ul>
+    <p>We use this data to adjust your daily training prescription (e.g. skip a hard session when HRV is suppressed), display your live heart rate during a breath-hold session, and show readiness and recovery context on the Today screen.</p>
+    <p><strong>HealthKit data never leaves your device.</strong> Sink reads it from HealthKit, uses it for in-app decisions and display, and never transmits it to Falcon Labs, our servers, or any third party. We do not have access to your HealthKit data.</p>
+    <p>You can revoke HealthKit access at any time via <strong>Settings → Privacy &amp; Security → Health → Sink</strong>.</p>
+
+    <h3>1.4 Bluetooth heart-rate device data</h3>
+    <p>If you pair a Bluetooth heart-rate device (Whoop Broadcast, Polar H10, Wahoo TICKR, Garmin HRM-Dual, or other Bluetooth LE chest strap), Sink receives live heart-rate samples directly from that device. This data is processed locally on your device for live display and session logging. It is not transmitted to Falcon Labs.</p>
+
+    <h3>1.5 Subscription information (via Apple StoreKit)</h3>
+    <p>If you subscribe to Sink Pro, your purchase is processed entirely by Apple. We do not see, store, or process your payment information. We only receive an anonymous transaction receipt that tells us whether your subscription is currently active. We do not link this receipt to any personal information.</p>
+
+    <h3>1.6 Information we do NOT collect</h3>
+    <ul>
+      <li>We do not collect your location.</li>
+      <li>We do not collect your contacts.</li>
+      <li>We do not collect your photos or media.</li>
+      <li>We do not collect device identifiers for advertising (IDFA).</li>
+      <li>We do not use any analytics SDKs (Firebase, Mixpanel, Amplitude, etc.).</li>
+      <li>We do not embed third-party SDKs of any kind.</li>
+      <li>We do not track you across other apps or websites.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>How we use information</h2>
+    <p>We use the information described above only to:</p>
+    <ul>
+      <li>Build your personalized training program</li>
+      <li>Adapt daily session prescriptions based on your readiness</li>
+      <li>Display your training progress and personal best</li>
+      <li>Sync your data across your own devices via iCloud</li>
+      <li>Manage your Sink Pro subscription status</li>
+    </ul>
+    <p>We do not use any of your information for marketing, advertising, or any commercial purpose other than operating Sink.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>Where your data is stored</h2>
+
+    <h3>3.1 On your device</h3>
+    <p>Your training history, programs, and personal best are stored locally on your iPhone (and Apple Watch, if you have one) using Apple's SwiftData framework. This data is encrypted by iOS at rest, as part of standard iOS data protection.</p>
+
+    <h3>3.2 In your iCloud account</h3>
+    <p>If you have iCloud enabled on your device, your training data is synced privately to your iCloud account via Apple's CloudKit framework. This sync happens between your own devices — your iPhone, iPad, and Apple Watch.</p>
+    <p><strong>Falcon Labs does not have access to your CloudKit data.</strong> Apple stores it in your iCloud private database, which only you and your authorized devices can read. We cannot read it, export it, or hand it over even if requested.</p>
+    <p>You can disable iCloud sync for Sink at any time via <strong>Settings → Apple ID → iCloud → Sink</strong>.</p>
+
+    <h3>3.3 In HealthKit</h3>
+    <p>HealthKit data stays in HealthKit on your device. We read it; we never write our own copy of it elsewhere.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Who we share information with</h2>
+    <p>We do not share, sell, lease, or rent your personal information to any third party.</p>
+    <p>The only entities that ever see Sink-related data are:</p>
+    <ul>
+      <li><strong>You</strong>, on your own devices.</li>
+      <li><strong>Apple</strong>, via the iOS frameworks Sink uses (CloudKit, HealthKit, StoreKit, Sign in with Apple). Apple's handling of this data is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</li>
+      <li><strong>Law enforcement or regulators</strong>, only if compelled by a valid legal request, and only with data we actually have (which is essentially nothing — see above).</li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li><strong>Access</strong> the data Sink stores about you — almost all of it is visible inside the app, on the Profile and Progress screens.</li>
+      <li><strong>Delete</strong> your data at any time by tapping <strong>Profile → Delete my account</strong> inside Sink. This wipes your local training history, programs, PB, and signs you out of Apple.</li>
+      <li><strong>Delete CloudKit data</strong> independently via <strong>Settings → Apple ID → iCloud → Sink → Delete from iCloud</strong>. We strongly recommend you do this in addition to in-app deletion if you want to fully erase your account from your iCloud, since CloudKit deletion is controlled by Apple, not by us.</li>
+      <li><strong>Revoke HealthKit access</strong> via <strong>Settings → Privacy &amp; Security → Health → Sink</strong>.</li>
+      <li><strong>Revoke Sign in with Apple access</strong> via <strong>Settings → Apple ID → Sign-In &amp; Security → Sign in with Apple</strong>.</li>
+      <li><strong>Cancel your subscription</strong> via the App Store (Settings → [Your Name] → Subscriptions). The Sink app does not control subscription billing — Apple does.</li>
+    </ul>
+
+    <h3>5.1 GDPR (European Economic Area / United Kingdom)</h3>
+    <p>If you are located in the EEA or UK, you also have the right to:</p>
+    <ul>
+      <li>Request a copy of the personal data we hold about you (in practice: virtually nothing beyond your Apple User ID and subscription status receipt).</li>
+      <li>Object to or restrict our processing of that data.</li>
+      <li>Lodge a complaint with your local data protection authority.</li>
+    </ul>
+    <p>Contact us at <a href="mailto:support@sinkapp.com">support@sinkapp.com</a> to exercise any of these rights.</p>
+    <p>The legal basis for our processing is your consent (for HealthKit and optional onboarding data) and the performance of our contract with you (delivering the app and managing your subscription).</p>
+
+    <h3>5.2 CCPA / California residents</h3>
+    <p>If you are a California resident, you have the right to know what personal information we collect, to delete it, and to opt out of any sale (which we do not engage in). To exercise these rights, contact <a href="mailto:support@sinkapp.com">support@sinkapp.com</a>.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>Children's privacy</h2>
+    <p>Sink is not intended for users under the age of 13 (or 16 in the European Economic Area). We do not knowingly collect personal information from children. If you believe a child has provided us with information, please contact <a href="mailto:support@sinkapp.com">support@sinkapp.com</a> and we will delete it.</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Security</h2>
+    <p>We rely on Apple's platform-level security (iOS data protection, Secure Enclave, CloudKit private database, App Transport Security) to protect your data. Because almost all of your data lives only on your devices and your own iCloud account — not on our servers — your security primarily depends on the security of your Apple ID. We strongly recommend two-factor authentication on your Apple ID.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>International transfers</h2>
+    <p>Because we do not store your data on our servers, no international transfer of your data by us occurs. Apple's iCloud may store your data in different regions depending on your account location, governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. If we make a material change, we will update the "Last updated" date at the top of this document and, where appropriate, notify you in the app. Continued use of Sink after a change indicates your acceptance of the updated policy.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Contact</h2>
+    <p>If you have questions about this Privacy Policy or your data, contact us at:</p>
+    <div class="contact">
+      <div class="label">Email</div>
+      <a href="mailto:support@sinkapp.com" class="email">support@sinkapp.com</a>
+      <div class="org">Falcon Labs</div>
+      <div class="addr">[Mailing address to be added before publication]</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 Falcon Labs. All rights reserved.</div>
+  <div class="legal-links">
+    <a href="terms.html">Terms</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  // Show back-to-top button after scrolling past hero
+  const btn = document.getElementById('backToTop');
+  const toggle = () => {
+    if (window.scrollY > 600) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>
